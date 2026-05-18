@@ -83,6 +83,8 @@ def ask_openai(prompt, model="gpt-4o"):
         model=model,
         messages=[{"role": "user", "content": prompt}]
     )
+    if not response.choices or response.choices[0].message is None:
+        raise ValueError("LLM returned empty or filtered response")
     answer = response.choices[0].message.content
     return answer
 
